@@ -1,0 +1,39 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Python caches and build artifacts
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+build/
+dist/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# IDE/editor settings
+.vscode/
+.idea/
+
+# Local environment files
+.env
+.env.*
+
+# data and outputs
+data/cache/*.parquet
+data/processed/*.parquet
+outputs/**
+
+# Optional model/checkpoint blobs if created outside outputs/
+*.pt
+*.pth
+*.pkl
+*.joblib
+
+# macOS
+.DS_Store

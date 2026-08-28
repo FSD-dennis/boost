@@ -1,0 +1,41 @@
+run:
+  name: smoke
+  seed: 42
+  output_dir: outputs/smoke
+
+data:
+  ticker: SPY
+  start_date: "2021-01-01"
+  end_date: "2023-12-31"
+  cache_file: data/cache/spy_2021_2023.parquet
+  force_refresh: false
+
+split:
+  train_end: "2022-06-30"
+  val_end: "2023-03-31"
+  test_end: "2023-12-31"
+
+features:
+  lookback: 20
+  horizon: 10
+
+preprocess:
+  missing_strategy: ffill_bfill
+  scale: true
+
+xgboost:
+  n_estimators: 80
+  max_depth: 3
+  learning_rate: 0.05
+  subsample: 0.9
+  colsample_bytree: 0.9
+  reg_lambda: 1.0
+
+lstm:
+  hidden_size: 24
+  num_layers: 1
+  dropout: 0.1
+  learning_rate: 0.001
+  batch_size: 32
+  epochs: 8
+  patience: 3
